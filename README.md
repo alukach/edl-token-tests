@@ -226,6 +226,23 @@ region = us-west-2
 credential_process = python3 /path/to/edl_creds.py
 ```
 
+### Install in AWS CloudShell
+
+Open CloudShell in us-west-2. The credentials work only in that region.
+
+```bash
+mkdir -p ~/edl && curl -fsSL https://raw.githubusercontent.com/alukach/edl-token-tests/main/edl_creds.py -o ~/edl/edl_creds.py
+python3 ~/edl/edl_creds.py --profile >> ~/.aws/config
+read -rs EDL_TOKEN && export EDL_TOKEN   # hidden input: the token stays out of shell history
+export EDL_DAAC=ORNLDAAC
+aws --profile edl s3 ls s3://ornl-cumulus-prod-protected/...
+```
+
+Use `--profile edl`. CloudShell sets its own credentials in the environment.
+The flag makes the CLI use the `edl` profile instead.
+Files in your home directory persist. Exported variables do not. Enter the token again in each new session.
+This install is not tested in CloudShell.
+
 ### Check the code
 
 ```bash
