@@ -232,7 +232,7 @@ Open CloudShell in us-west-2. The credentials work only in that region.
 
 ```bash
 mkdir -p ~/edl && curl -fsSL https://raw.githubusercontent.com/alukach/edl-token-tests/main/edl_creds.py -o ~/edl/edl_creds.py
-python3 ~/edl/edl_creds.py --profile >> ~/.aws/config
+mkdir -p ~/.aws && python3 ~/edl/edl_creds.py --profile >> ~/.aws/config
 read -rs EDL_TOKEN && export EDL_TOKEN   # hidden input: the token stays out of shell history
 export EDL_DAAC=ORNLDAAC
 aws --profile edl s3 ls s3://ornl-cumulus-prod-protected/...
